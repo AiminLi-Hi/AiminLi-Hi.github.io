@@ -15,7 +15,7 @@ export const BASE_PUBLICATIONS = [
     venue_short: "Preprint",
     type: "Preprint",
     keywords: ["Age of Information", "Relativity", "Doppler Shift"],
-    summary: "Causal age measures how far a receiver falls behind the light from its freshest decoded update.",
+    summary: "How old is a message when observers disagree on what counts as “now”? Causal age gives them an answer they can read on a single clock.",
     links: { project: "/light-cone/", video: "/light-cone/#video", pdf: "/light-cone/information-freshness-on-the-light-cone.pdf" },
   },
   // --- Journal Articles ---
@@ -758,7 +758,7 @@ export const PROFILE_DATA = {
     ],
     selectedPublications: ["j16", "c14", "c1", "j6", "j1"],
     news: [
-      { date: "2026-12", label: "Video", content: "Watch our 12-minute video on <strong>Information Freshness on the Light Cone</strong>. Why does the route that delivers the most bits also deliver the oldest news?", link: "/light-cone/#video" },
+      { date: "2026-12", label: "Video", content: "In the twin paradox, the traveler comes home younger. Which twin gets fresher news along the way? Watch our 12-minute video, <strong>Information Freshness on the Light Cone</strong>.", link: "/light-cone/#video" },
       { date: "2026-11", label: "Editorial", content: "📣 We are organizing the <strong>Electronics</strong> Special Issue <strong>From Bits to Decisions</strong> as <strong>Leading Guest Editor</strong>. Submissions and inquiries are warmly welcome!", link: "https://www.mdpi.com/journal/electronics/special_issues/US42V06GII" },
       { date: "2026-10", label: "New Start", content: "I joined <strong>KTH Royal Institute of Technology</strong> in Stockholm, Sweden, as a <strong>Postdoctoral Researcher</strong>, working with IEEE Fellow <strong>Prof. Mikael Skoglund</strong>.", link: "#timeline" },
       { date: "2026-09", label: "MobiHoc", content: "🎉 Our paper <strong>Worse Routes, Fresher Information: Preemption Redefines Which Route is Best</strong> was accepted by an <strong>ACM MobiHoc 2026 Workshop</strong>. Congratulations to our student, <strong>Adem Utku Atasayar</strong>!", link: "#pub-c22" },
