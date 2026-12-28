@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Information Freshness on the Light Cone | Aimin Li</title>
-  <meta name="description" content="At 80% of light speed, one flight plan gets you 63% more photos from home. Would you take it? Watch a 12-minute video on the twin paradox and causal age.">
+  <meta name="description" content="How old is information when there is no universal “now”? A 12-minute video and paper on relativity, causal age and the limits of information freshness.">
   <meta name="theme-color" content="#081727">
   <meta name="author" content="Aimin Li, Yuang Chen, Elif Uysal, Mikael Skoglund">
   <link rel="canonical" href="https://aiminli-hi.github.io/light-cone/">
   <link rel="icon" href="/favicon.svg">
   <meta property="og:title" content="Information Freshness on the Light Cone">
-  <meta property="og:description" content="In the twin paradox, the traveler comes home younger. Which twin gets fresher news along the way? Watch the 12-minute video.">
+  <meta property="og:description" content="Give Shannon’s message a timestamp from one of Einstein’s clocks. Why can observers agree on every bit and still disagree on the age of the message?">
   <meta property="og:type" content="video.other">
   <meta property="og:url" content="https://aiminli-hi.github.io/light-cone/">
   <meta property="og:image" content="https://aiminli-hi.github.io/light-cone/cover.jpg">
@@ -28,8 +28,8 @@
     } catch { /* Private browsing can disable storage. */ }
     if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN'
   </script>
-  <link rel="stylesheet" href="style.css?v=story">
-  <script defer src="film.js?v=story"></script>
+  <link rel="stylesheet" href="style.css?v=causal">
+  <script defer src="film.js?v=causal"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -62,7 +62,7 @@
       <p class="subtitle" lang="zh-CN">光锥上的信息新鲜度</p>
       <p class="authors"><span>Aimin Li<sup>1</sup></span><span>Yuang Chen<sup>1</sup></span><span>Elif Uysal<sup>2</sup></span><span>Mikael Skoglund<sup>1</sup></span></p>
       <p class="institutes"><span><sup>1</sup> KTH Royal Institute of Technology</span><span><sup>2</sup> Middle East Technical University</span></p>
-      <p class="intro" data-zh="女儿刚学走路，你却要以光速的 80% 离开地球。两条航线，同一天回家，其中一条能多收到 63% 的照片。你会选它吗？">Your daughter is learning to walk. You’re leaving Earth at 80% of the speed of light. Two routes get you home on the same day. One gets you 63% more photos of her. Do you take it?</p>
+      <p class="intro" data-zh="用爱因斯坦的钟给香农的消息标上时间。观察者读到的每一个比特都相同，连时间戳也不例外。为什么他们算出的信息年龄却可能不同？">Give Shannon’s message a timestamp from one of Einstein’s clocks. How can observers agree on every bit, including the timestamp, yet disagree on the age of the message?</p>
       <div class="actions">
         <a class="primary" href="#video" id="watch"><svg class="icon"><use href="#play"/></svg><span data-zh="观看视频">Watch video</span><small>12:09</small></a>
         <a class="secondary" href="information-freshness-on-the-light-cone.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg><span data-zh="阅读论文">Read paper</span><small>PDF</small></a>
@@ -98,25 +98,37 @@
       </aside>
     </div>
   </section>
-  <article id="overview">
+  <article id="overview" aria-labelledby="overview-title">
     <div class="article-title">
       <div class="eyebrow" data-zh="论文概要">Overview</div>
-      <h2 data-zh="下一张呢？">The next photo</h2>
-      <a class="watch-twins" href="#video"><svg class="icon"><use href="#play"/></svg><span data-zh="看双生子的旅程">Watch the twins’ journey</span> <time datetime="PT8M13S">08:13</time></a>
+      <h2 id="overview-title" data-zh="没有共同的“现在”，&#10;信息有多旧？">How old is information without a universal “now”?</h2>
+      <a class="chapter-link" href="#video" data-start="124"><svg class="icon"><use href="#play"/></svg><span data-zh="同时性与因果年龄">Simultaneity and causal age</span> <time datetime="PT2M4S">02:04</time></a>
+      <a class="chapter-link" href="#video" data-start="493"><svg class="icon"><use href="#play"/></svg><span data-zh="双生子佯谬">The twin paradox</span> <time datetime="PT8M13S">08:13</time></a>
     </div>
-    <div class="story">
-      <p data-zh="鲍勃选了照片最多的那条航线。可眼下，他只想看下一张。">Bob picked the route with the most photos. Right now, he only wants one more.</p>
-      <p data-zh="他把照片放大。女儿的两只手都离开了沙发，一只光脚丫悬在半空。她迈出了第一步，还是一屁股坐在了地毯上？">He zooms in. His daughter has let go of the sofa. One bare foot hangs in the air. Did she take her first step or plop down on the rug?</p>
-      <p data-zh="照片是孪生姐姐爱丽丝从地球发来的，右下角印着拍摄时间。可那是多久以前的事了？鲍勃只差一个数就能算出来。此刻，地球上是几点？他问了两位恰好经过的飞行员，一位飞离地球，一位正在返航。即使两人的钟都分毫不差，答案也可能相差好几年。">His twin Alice sent the photo from Earth. The time she took it is right there in the corner. How long ago was that? Bob needs just one more number. What time is it on Earth right now? He asks two pilots passing him in opposite directions. Even with perfect clocks, their answers can differ by years.</p>
-      <p><span data-zh="想象爱丽丝每按一次快门，就有一道闪光飞向鲍勃。闪光一到，飞船就为这张照片启动一只秒表。等到最后一个比特传完，照片出现在屏幕上，秒表已经走了一阵。看一眼最新那张完整照片对应的秒表，读数就是它的">Imagine that each time Alice takes a photo, the camera sends a flash toward Bob. When the light reaches his ship, he starts a stopwatch for that photo. By the time the last bit arrives, the watch is already ticking. The reading for the latest complete photo on his screen is its </span><strong data-zh="因果年龄">causal age</strong><span data-zh="。这一次，两位飞行员的答案完全一致。">. Both pilots agree on that reading.</span></p>
-      <p><span data-zh="如果绕地球飞，鲍勃每隔同样长的时间就能收到一张照片。他选了直线往返。去程，等很久才来一张。等他掉头回家，照片才一张接一张地涌来。整趟旅程算下来，他确实">Had Bob circled Earth, the photos would have arrived at a steady pace. He flew straight out and back. On the way out, the photos trickled in. On the way home, they came in a rush. He did get </span><strong data-zh="多收了 63% 的照片">63% more photos</strong><span data-zh="，可屏幕上最新照片的平均因果年龄，竟是绕飞时的 ">. Yet the average causal age of the photo on his screen was </span><strong data-zh="12.57 倍">12.57 times as high</strong><span data-zh="。"> as it would have been in orbit.</span></p>
-      <p class="ending" data-zh="回到家，鲍勃和女儿坐在那张沙发上翻相册。又是那只悬在半空的小脚。这一次，他只等了她翻一页的工夫。">Back home, Bob and his daughter sit on that same sofa with the album. There’s the little foot, still in midair. This time, he only has to wait for her to turn the page.</p>
-      <p class="source"><a href="information-freshness-on-the-light-cone.pdf#page=4" target="_blank" rel="noopener"><span data-zh="论文图 2(d)">Figure 2(d)</span><svg class="icon"><use href="#link"/></svg></a><span data-zh="这个思想实验把每次更新比作一张大小相同的照片。两趟长途飞行时长相同，航速均为光速的 80%。模型仅考虑多普勒效应，静止时信噪比为 −20 dB。">In this thought experiment, each update is a photo of the same size. We compare long trips of equal duration at 80% of light speed, with only Doppler effects and a signal-to-noise ratio of −20 dB at rest.</span></p>
+    <div class="overview-text">
+      <p data-zh="1905 年，爱因斯坦讨论了如何用光信号同步相隔两地的钟，揭示了同时性的相对性。1948 年，香农把通信的基本问题表述为如何在一处重现另一处选定的消息。">In 1905, Albert Einstein showed how to synchronize distant clocks with light signals and why observers in relative motion can disagree about which events are simultaneous. In 1948, Claude Shannon asked how to reproduce at one point a message selected at another.</p>
+      <p data-zh="地面站即使准确地还原了航天器发来的状态报告，仍需判断这份报告有多新。经典的信息年龄（AoI）等于当前时刻减去最新一份已接收报告的生成时刻。可地面站的“此刻”，对应航天器上的哪一刻？即使所有的钟都分毫不差，不同参考系给出的信息年龄也可能相差任意倍。">A ground station can reproduce a spacecraft’s status report perfectly and still need to know how current it is. Classical age of information (AoI) measures the time since the freshest report on hand was generated. But which instant aboard the spacecraft is simultaneous with “now” at the ground station? Even with perfect clocks, the ages assigned in different frames can differ by any factor.</p>
+      <p data-zh="爱因斯坦在 1905 年论文的第一节曾考虑用一只钟记录远处事件发出的光何时到达。由于结果取决于钟的位置，他没有这样定义远距离的同时性。我们重新考察了这个思路。既然要衡量的是接收端掌握的信息有多新，就把这只钟放在接收端。">In the first section of his 1905 paper, Einstein considered dating a distant event by the arrival of its light at a single clock. He set that idea aside because the date depends on where the clock sits. We revisit it because freshness matters at a particular place. We put the clock at the receiver.</p>
+      <p><span data-zh="对于接收端已经解码的最新一条消息，从它最早可能到达的那一刻起，接收端的钟走了多久？我们将这段固有时间定义为">Take the freshest update the receiver has decoded. How much time has elapsed on the receiver’s clock since that update could first have arrived? We call this interval the </span><strong data-zh="因果年龄">causal age</strong><span data-zh="。两个时刻都在同一只钟上读取，所有观察者都认同这段时间的长度，收发双方也无须同步时钟。">. All observers agree on the time between two readings of the same clock. The terminals need no clock synchronization.</span></p>
+      <h3 data-zh="值得等信道变好吗？">Should the sender wait for a higher rate?</h3>
+      <p data-zh="1981 年，Jarett 和 Cover 研究了运动中的接收端能收到多少比特。在他们的高斯信道模型中，传输速率只随多普勒频移而变。若已知速率即将提高，推迟下一次更新能让信息更新鲜吗？">In 1981, Jarett and Cover studied how many bits reach a moving receiver. In their Gaussian channel model, the rate varies only with the Doppler shift. If the sender knows the rate is about to rise, could waiting improve freshness?</p>
+      <p data-zh="零等待策略在发完一条更新后，立即生成并发送下一条。我们证明，当速率缓慢变化且有正下界时，这一策略渐近最优。即使预知未来的全部速率，也无法进一步降低长期平均因果年龄。">We show that when the rate varies slowly and stays bounded away from zero, zero waiting is asymptotically optimal. The source generates and sends the next update as soon as it finishes sending the previous one. Even perfect foresight cannot lower the limiting mean causal age.</p>
+      <h3 data-zh="收到更多比特，信息就更新鲜吗？">Do more bits mean fresher information?</h3>
+      <p data-zh="给定时长，收到的比特总量取决于速率的算术平均值，而长期最优平均因果年龄取决于速率的调和平均值。">For a fixed duration, the arithmetic mean of the rate determines the bit count. The harmonic mean determines the optimal mean causal age in the long run.</p>
+      <p data-zh="在双生子佯谬中，长途往返的旅行者重返地球时更年轻。若双生子以相同功率互发更新，旅行者收到的比特更多，信息也更新鲜。">In the twin paradox, the traveler returns younger. When the twins transmit at equal power over a long trip, the traveler also receives more bits and fresher information than the twin on Earth.</p>
+      <p data-zh="改为比较旅行者的不同航线，结论就反转了。在航速和时长相同的长途往返中，径向往返能收到最多的比特。即使采用最优更新策略，这条航线上的信息平均也最旧。返程的高速传输可以补足去程少收的比特，却无法缩短去程中等待更新的时间。">The comparison reverses across the traveler’s routes. Among long round trips of equal speed and duration, flying straight out and back delivers the most bits. Even with optimal updating, it also yields the oldest information on average. The high rate on the way home can make up for missed bits. It cannot shorten the wait on the way out.</p>
+      <p class="source"><a href="information-freshness-on-the-light-cone.pdf#page=4" target="_blank" rel="noopener"><span data-zh="论文图 2(d)">Figure 2(d)</span><svg class="icon"><use href="#link"/></svg></a><span data-zh="当航速为光速的 80%、静止时信噪比为 −20 dB 时，径向往返的平均接收速率是长时间绕飞的 1.63 倍，最优平均因果年龄是后者的 12.57 倍。">At 80% of light speed and a signal-to-noise ratio of −20 dB at rest, the radial trip yields 1.63 times the mean rate and 12.57 times the optimal mean causal age of a long orbit.</span></p>
     </div>
-    <aside class="findings">
-      <a href="information-freshness-on-the-light-cone.pdf#page=5" target="_blank" rel="noopener"><span data-zh="论文定理 2 和 3">Theorems 2 and 3</span><svg class="icon"><use href="#link"/></svg></a>
-      <p data-zh="双生子用相同的功率互发消息。长途往返后，鲍勃比留在地球的爱丽丝更年轻。一路上，他收到的比特更多，消息也更新鲜。">Let the twins send each other updates at equal power. On a long trip, the twin who ages less also receives more bits and fresher news.</p>
-      <p data-zh="再让鲍勃自己选航线。航速和时长相同，收到比特最多的航线，恰恰让他手里的消息平均最旧。">Now compare Bob’s routes. At the same speed and duration, the one that delivers the most bits leaves him with the oldest news on average.</p>
+    <aside class="tribute" aria-labelledby="tribute-title">
+      <h3 id="tribute-title" data-zh="向爱因斯坦与香农致敬">In tribute to Einstein and Shannon</h3>
+      <a href="https://doi.org/10.1002/andp.19053221004" target="_blank" rel="noopener">
+        <span><time datetime="1905">1905</time> Albert Einstein <svg class="icon"><use href="#link"/></svg></span>
+        <cite lang="de">Zur Elektrodynamik bewegter Körper</cite>
+      </a>
+      <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" target="_blank" rel="noopener">
+        <span><time datetime="1948">1948</time> Claude E. Shannon <svg class="icon"><use href="#link"/></svg></span>
+        <cite lang="en">A Mathematical Theory of Communication</cite>
+      </a>
     </aside>
   </article>
 </main>
