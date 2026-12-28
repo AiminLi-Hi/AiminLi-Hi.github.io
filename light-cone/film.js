@@ -156,15 +156,14 @@ drawCone()
 matchMedia('(max-width: 960px)').addEventListener('change',drawCone)
 
 const film = $('video')
-const twinsStart = 493
 const chapters = [
-  [0,'A message from Mars','一条刚从火星传来的消息'],
-  [124,'One message, three different ages','同一条消息，三个不同的年龄'],
-  [209,'Why signals bunch up','为什么返程时信号挤在一起？'],
-  [310,'From the first bit to the last','从收到第一个比特到收齐整条消息'],
-  [464,'Should the sender ever wait?','发下一条消息前，要不要等一等？'],
-  [twinsStart,'Which twin gets fresher news?','双生子中，谁收到的消息更新鲜？'],
-  [635,'The last message to get through','还看得见，却再也收不到新消息'],
+  [0,'From Mars to the light cone','从火星通信到光锥'],
+  [124,'Simultaneity and causal age','同时性与因果年龄'],
+  [209,'The causal frontier and Doppler shift','因果前沿与多普勒频移'],
+  [310,'Channel capacity and decoding time','信道容量与解码时间'],
+  [464,'When is zero waiting optimal?','零等待更新何时最优？'],
+  [493,'The twin paradox and freshness','双生子佯谬与信息新鲜度'],
+  [635,'The freshness horizon','信息新鲜度视界'],
 ]
 const player = $('.player')
 const status = $('#status')
@@ -241,7 +240,10 @@ film.addEventListener('timeupdate',()=>{
 })
 film.addEventListener('ended',()=>highlight(-1))
 $('#watch').onclick = () => startFilm()
-$('.watch-twins').onclick = () => startFilm(chapters.findIndex(([seconds]) => seconds === twinsStart))
+for (const link of document.querySelectorAll('.chapter-link')) {
+  const index = chapters.findIndex(([seconds]) => seconds === Number(link.dataset.start))
+  if (index >= 0) link.onclick = () => startFilm(index)
+}
 $('.play-film').onclick = () => { startFilm(); film.focus({preventScroll:true}) }
 if (film.error || film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showError()
 else player.classList.add('ready')
