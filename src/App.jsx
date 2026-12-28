@@ -2679,10 +2679,11 @@ export default function AcademicProfile() {
             {pub.venue && <span className="italic">. {pub.venue}</span>}
             {pub.year && <>, {pub.year}</>}.
             <span className="ml-1.5 inline-flex flex-wrap items-center gap-1 align-[-3px]">
+              {pub.links?.video && <ActionButton icon={Play} label="Watch video" href={pub.links.video} type="project" darkMode={darkMode} size="xs" />}
               {pub.links?.pdf && <ActionButton icon={FileText} label="PDF" href={pub.links.pdf} type="pdf" darkMode={darkMode} size="xs" />}
               {pub.links?.poster && <ActionButton icon={FileImage} label={ui.poster} href={pub.links.poster} type="poster" darkMode={darkMode} size="xs" />}
               {pub.links?.slides && <ActionButton icon={Presentation} label={ui.slides} href={pub.links.slides} type="slides" darkMode={darkMode} size="xs" />}
-              {pub.links?.project && <ActionButton icon={Presentation} label="Project" href={pub.links.project} type="project" darkMode={darkMode} size="xs" />}
+              {pub.links?.project && !pub.links.video?.startsWith(pub.links.project + '#') && <ActionButton icon={Presentation} label="Project" href={pub.links.project} type="project" darkMode={darkMode} size="xs" />}
               {pub.url && <ActionButton icon={ExternalLink} label="Link" href={pub.url} type="external" darkMode={darkMode} size="xs" />}
               {pub.links?.code && <ActionButton icon={Github} label="Code" href={pub.links.code} type="code" darkMode={darkMode} size="xs" />}
               <ActionButton

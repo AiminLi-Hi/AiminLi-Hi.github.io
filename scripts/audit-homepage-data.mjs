@@ -34,8 +34,12 @@ for (const publication of BASE_PUBLICATIONS) {
   }
   for (const href of Object.values(publication.links || {})) {
     if (!String(href).startsWith('/')) continue;
-    const filePath = path.join(root, 'public', String(href).replace(/^\/+/, ''));
+    const [pathname, anchor] = String(href).split('#');
+    const filePath = path.join(root, 'public', pathname, pathname.endsWith('/') ? 'index.html' : '');
     if (!fs.existsSync(filePath)) fail(`${publication.id}: local asset does not exist: ${href}`);
+    else if (anchor && !fs.readFileSync(filePath, 'utf8').includes(`id="${anchor}"`)) {
+      fail(`${publication.id}: missing section: ${href}`);
+    }
   }
 }
 pass(`${BASE_PUBLICATIONS.length} publications include the required metadata and local assets.`);

@@ -7,7 +7,6 @@ if (zh) {
   $('#lang').lang = 'en'
   $('#lang').textContent = 'EN'
   $('#cone').ariaLabel = '过去光锥与未来光锥在接收事件相交'
-  $('#trace').ariaLabel = '因果年龄随接收端时间增加，在每次解码完成时下降'
   $('video').ariaLabel = '因果年龄讲解视频'
   $('.play-film').ariaLabel = '播放视频'
 }
@@ -166,137 +165,81 @@ const chapters = [
   [493,'The twins and a round trip','双生子与往返航程'],
   [635,'The freshness horizon','新鲜度视界'],
 ]
-$('.player').classList.add('ready')
-function startFilm(seconds) {
-  $('.player').classList.remove('ready')
-  if (seconds !== undefined) film.currentTime = seconds
+const player = $('.player')
+const status = $('#status')
+let current = -1
+let buffering
+
+function showStatus(message = '') {
+  clearTimeout(buffering)
+  status.textContent = message
+}
+
+function showWaiting() {
+  if (film.paused || film.error) return
+  clearTimeout(buffering)
+  buffering = setTimeout(() => {
+    status.textContent = tr('Loading video…', '视频加载中…')
+  }, 450)
+}
+
+function showError() {
+  player.classList.remove('ready')
+  showStatus(tr('Playback unavailable. Try Google Drive.', '暂时无法播放，请使用 Google Drive。'))
+}
+
+function highlight(index) {
+  if (index === current) return
+  const buttons = $('#chapters').children
+  buttons[current]?.removeAttribute('aria-current')
+  buttons[index]?.setAttribute('aria-current', 'true')
+  current = index
+}
+
+function startFilm(index) {
+  player.classList.remove('ready')
+  if (index !== undefined) {
+    film.currentTime = chapters[index][0]
+    highlight(index)
+  }
   film.play().catch(error => {
-    if (error.name === 'NotSupportedError') $('#video-error').hidden=false
+    if (error.name === 'NotSupportedError') showError()
   })
 }
-film.addEventListener('error', () => { $('#video-error').hidden=false })
-$('video source').addEventListener('error', () => { $('#video-error').hidden=false })
-$('#watch').onclick = () => startFilm()
-$('.play-film').onclick = () => { startFilm(); film.focus({ preventScroll:true }) }
-$('#chapters-btn').onclick = event => {
-  $('#chapters').hidden = !$('#chapters').hidden
-  event.currentTarget.setAttribute('aria-expanded', String(!$('#chapters').hidden))
-}
-for (const [seconds,en,cn] of chapters) {
+
+for (const [index, [seconds,en,cn]] of chapters.entries()) {
   const button = document.createElement('button')
-  const stamp = [Math.floor(seconds/60),seconds%60].map(v=>String(v).padStart(2,'0')).join(':')
+  button.type = 'button'
   const time = document.createElement('time')
   time.dateTime='PT'+seconds+'S'
-  time.textContent=stamp
-  button.append(time,tr(en,cn))
+  time.textContent=[Math.floor(seconds/60),seconds%60].map(v=>String(v).padStart(2,'0')).join(':')
+  const title = document.createElement('span')
+  title.textContent = tr(en,cn)
+  button.append(time,title)
   button.onclick = () => {
-    startFilm(seconds)
-    if(film.getBoundingClientRect().top<0) $('#video').scrollIntoView({block:'start'})
+    startFilm(index)
+    const rect = film.getBoundingClientRect()
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      $('#video').scrollIntoView({block:'start'})
+    }
   }
   $('#chapters').append(button)
 }
-film.ontimeupdate = () => {
-  const idx=chapters.findLastIndex(([t])=>film.currentTime>=t)
-  Array.from($('#chapters').children).forEach((button,i) => {
-    button.setAttribute('aria-current',String(i===idx))
-  })
-}
 
-// Eq. (6), with V_i = 0, 2, 4, … and D_i = V_i + 2 on the receiver's clock.
-function slider(input, reading) {
-  input.style.setProperty('--pos',100*(input.valueAsNumber-Number(input.min))/(Number(input.max)-Number(input.min))+'%')
-  input.setAttribute('aria-valuetext',reading)
-}
-const clock = $('#clock')
-const plot = $('#trace')
-const X = t => 36+41.5*(t-2)
-const Y = age => 184-40*age
-function mark(tag,attrs,content) {
-  const element = document.createElementNS('http://www.w3.org/2000/svg',tag)
-  for (const [k,v] of Object.entries(attrs)) element.setAttribute(k,String(v))
-  if (content!==undefined) element.textContent=content
-  plot.append(element)
-  return element
-}
-for (let v=0; v<=4; v++) {
-  mark('line',{x1:X(2),x2:X(14),y1:Y(v),y2:Y(v),stroke:'var(--line)'})
-  mark('text',{x:16,y:Y(v)+5,'text-anchor':'middle'},v)
-}
-for (let d=2; d<=14; d+=2) {
-  mark('text',{x:X(d),y:211,'text-anchor':'middle'},d)
-  if (d<14) {
-    mark('path',{d:'M'+X(d)+' 184v-80l83 -80v160Z', fill:'var(--accent)', opacity:.075})
-    mark('line',{x1:X(d),x2:X(d+2),y1:Y(2),y2:Y(4),stroke:'var(--accent)','stroke-width':3})
-  }
-  if (d>2) {
-    mark('line',{x1:X(d),x2:X(d),y1:Y(4),y2:Y(2),stroke:'var(--accent)','stroke-width':1.5,'stroke-dasharray':'4 4'})
-    mark('circle',{cx:X(d),cy:Y(4),r:4,fill:'var(--panel)',stroke:'var(--accent)','stroke-width':2})
-  }
-  mark('circle',{cx:X(d),cy:Y(2),r:4.7,fill:'var(--accent)'})
-}
-const cursor=mark('line',{y1:10,y2:184,stroke:'var(--amber)','stroke-width':1.8,'stroke-dasharray':'5 4'})
-const sample=mark('circle',{r:7.4,fill:'var(--amber)',stroke:'var(--panel)','stroke-width':2.6})
-function updateAge() {
-  const t=clock.valueAsNumber
-  const decoded=2*Math.floor(t/2)
-  const first=decoded-2
-  const age=t-first
-  cursor.setAttribute('x1',X(t))
-  cursor.setAttribute('x2',X(t))
-  sample.setAttribute('cx',X(t))
-  sample.setAttribute('cy',Y(age))
-  $('#time').value=t.toFixed(1)+' s'
-  slider(clock,$('#time').value)
-  $('#age').innerHTML=t.toFixed(1)+' − '+first.toFixed(1)+' = <b>'+age.toFixed(1)+' s</b>'
-  $('#explain').textContent=tr(
-    'The freshest decoded update could first arrive at '+first+' s. It became usable at '+decoded+' s.',
-    '最新一条已解码的消息最早可在第 '+first+' 秒到达，到第 '+decoded+' 秒才可用。')
-}
-function readPlot(event) {
-  const box=plot.getBoundingClientRect()
-  const x=(event.clientX-box.left)*560/box.width
-  clock.value=String(2+(x-X(2))/(X(3)-X(2)))
-  updateAge()
-}
-plot.onpointerdown=event=>{
-  if (!event.isPrimary || event.button!==0) return
-  plot.setPointerCapture(event.pointerId)
-  readPlot(event)
-}
-plot.onpointermove=event=>{
-  if (plot.hasPointerCapture(event.pointerId)) readPlot(event)
-}
-clock.oninput=updateAge
-$('#before').onclick=()=>{clock.value=9.9; updateAge()}
-$('#after').onclick=()=>{clock.value=10; updateAge()}
-updateAge()
-
-// Eqs. (5), (7), (11). Rates are normalized to the rate at rest.
-// Equal legs on Bob's clock get equal weight, including for reciprocal rates.
-const speed=$('#speed')
-const snr=$('#snr')
-function ratio(v) {
-  return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:v<.01?4:2})+'×'
-}
-function compare() {
-  const beta=speed.valueAsNumber/100, db=snr.valueAsNumber
-  const gamma=1/Math.sqrt(1-beta*beta)
-  const s=10**(db/10)
-  const rate=g=>g*Math.log1p(g*s)/Math.log1p(s)
-  const outbound=rate(gamma*(1-beta)), inbound=rate(gamma*(1+beta)), orbit=rate(gamma)
-  $('#beta').value=beta.toFixed(2)+'c'
-  $('#db').value=(db>0?'+':'')+db+' dB'
-  slider(speed,$('#beta').value)
-  slider(snr,$('#db').value)
-  $('#rate').textContent=ratio((outbound+inbound)/(2*orbit))
-  $('#stale').textContent=ratio(orbit*(1/outbound+1/inbound)/2)
-  document.querySelectorAll('.bar').forEach((bar,i)=>{
-    const value=[outbound,inbound,orbit][i]
-    bar.querySelector('i').style.width=100*value/inbound+'%'
-    bar.querySelector('b').textContent=ratio(value)
-  })
-}
-speed.oninput=snr.oninput=compare
-$('#reset-routes').onclick=()=>{ speed.value=80; snr.value=-20; compare() }
-$('#high').onclick=()=>{ snr.value=20; compare() }
-compare()
+film.addEventListener('error',showError)
+$('video source').addEventListener('error',showError)
+film.addEventListener('waiting',showWaiting)
+film.addEventListener('seeking',showWaiting)
+film.addEventListener('playing',()=>showStatus())
+film.addEventListener('pause',()=>{ if(!film.error) showStatus() })
+film.addEventListener('timeupdate',()=>{
+  if (film.paused && !film.currentTime) return
+  let index = chapters.length-1
+  while (index>0 && chapters[index][0]>film.currentTime) index--
+  highlight(index)
+})
+film.addEventListener('ended',()=>highlight(-1))
+$('#watch').onclick = () => startFilm()
+$('.play-film').onclick = () => { startFilm(); film.focus({preventScroll:true}) }
+if (film.error || film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showError()
+else player.classList.add('ready')
