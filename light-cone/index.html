@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Information Freshness on the Light Cone | Aimin Li</title>
-  <meta name="description" content="How old is an update when observers disagree about now? Explore causal age and the twin paradox with a short paper, a video and two interactive figures.">
+  <meta name="description" content="Watch a 12-minute video about causal age, the twin paradox and why the route that delivers the most bits can leave a traveler with the oldest information.">
   <meta name="theme-color" content="#081727">
   <meta name="author" content="Aimin Li, Yuang Chen, Elif Uysal, Mikael Skoglund">
   <link rel="canonical" href="https://aiminli-hi.github.io/light-cone/">
   <link rel="icon" href="/favicon.svg">
   <meta property="og:title" content="Information Freshness on the Light Cone">
-  <meta property="og:description" content="A receiver’s clock, two traveling twins, and a route that delivers more bits but older information.">
-  <meta property="og:type" content="article">
+  <meta property="og:description" content="Follow a message from Mars to Earth, then discover why a traveler can receive more bits but older news in this 12-minute video.">
+  <meta property="og:type" content="video.other">
   <meta property="og:url" content="https://aiminli-hi.github.io/light-cone/">
   <meta property="og:image" content="https://aiminli-hi.github.io/light-cone/cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:video" content="https://aiminli-hi.github.io/light-cone/causal-age.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1280">
+  <meta property="og:video:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
   <script>
     try {
@@ -24,8 +28,8 @@
     } catch { /* Private browsing can disable storage. */ }
     if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN'
   </script>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="figures.js"></script>
+  <link rel="stylesheet" href="style.css?v=film">
+  <script defer src="film.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -36,18 +40,15 @@
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 13 8-13 8Z"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.3A9.1 9.1 0 0 1 10.7 3.1a9.1 9.1 0 1 0 10.2 10.2Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
-    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   </defs>
 </svg>
 <header id="top">
   <nav class="wrap">
     <a class="home" href="/"><svg class="icon"><use href="#back"/></svg>Aimin Li</a>
     <div class="nav-menu">
-      <a href="#overview" data-zh="概要">Overview</a>
       <a href="#video" data-zh="视频">Video</a>
-      <a href="#figures" data-zh="交互图解">Interactive figures</a>
+      <a href="#overview" data-zh="论文概要">Overview</a>
     </div>
     <div class="settings">
       <button id="lang" type="button" lang="zh-CN">中文</button>
@@ -63,8 +64,8 @@
       <p class="institutes"><span><sup>1</sup> KTH Royal Institute of Technology</span><span><sup>2</sup> Middle East Technical University</span></p>
       <p class="intro" data-zh="两位观察者对远方的“现在”可能各有答案。他们能否就同一条消息有多旧达成一致？">Two observers can disagree about what is happening “now” at a distant source. Can they agree on the age of a message?</p>
       <div class="actions">
-        <a class="primary" href="information-freshness-on-the-light-cone.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg><span data-zh="阅读论文">Read paper</span><small>PDF</small></a>
-        <a class="secondary" href="#video" id="watch"><svg class="icon"><use href="#play"/></svg><span data-zh="观看视频">Watch video</span><small>12:09</small></a>
+        <a class="primary" href="#video" id="watch"><svg class="icon"><use href="#play"/></svg><span data-zh="观看视频">Watch video</span><small>12:09</small></a>
+        <a class="secondary" href="information-freshness-on-the-light-cone.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg><span data-zh="阅读论文">Read paper</span><small>PDF</small></a>
       </div>
     </div>
     <div class="illustration">
@@ -73,99 +74,43 @@
   </div>
 </header>
 <main class="wrap">
-  <div class="lead">
-    <article id="overview">
+  <section id="video" aria-labelledby="video-title">
+    <div class="screening">
+      <div class="film">
+        <div class="media-label">
+          <h2 class="eyebrow" id="video-title" data-zh="视频讲解">Video explainer</h2>
+          <span data-zh="12:09　·　英语旁白及英文字幕">12:09 &nbsp;·&nbsp; English audio and captions</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" width="1280" height="720" poster="film.jpg" aria-label="Information Freshness on the Light Cone">
+            <source src="causal-age.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="play-film" aria-label="Play video"><svg class="icon"><use href="#play"/></svg></button>
+        </div>
+        <div class="media-links">
+          <span id="status" role="status"></span>
+          <a href="https://drive.google.com/file/d/1xms0yQd8sWsowMDK1qayC89fCAxkbUPL/view" target="_blank" rel="noopener"><span data-zh="在 Google Drive 观看">Watch on Google Drive</span><svg class="icon"><use href="#link"/></svg></a>
+        </div>
+      </div>
+      <aside aria-labelledby="chapter-title">
+        <h3 class="eyebrow" id="chapter-title" data-zh="视频章节">Chapters</h3>
+        <div id="chapters"></div>
+      </aside>
+    </div>
+  </section>
+  <article id="overview">
+    <div class="article-title">
       <div class="eyebrow" data-zh="论文概要">Overview</div>
       <h2 data-zh="同一条消息，两个年龄？">One message, two ages?</h2>
+      <a class="read-paper" href="information-freshness-on-the-light-cone.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg><span data-zh="阅读论文">Read paper</span> <small>PDF</small><svg class="icon"><use href="#link"/></svg></a>
+    </div>
+    <div class="story">
       <p data-zh="地面控制中心正要下达变轨指令。刚收到的飞船位置报告究竟有多旧？按惯例，用“现在”减去时间戳。可地球上的此刻，对应飞船上的哪一刻？即使每只钟都分毫不差，相对运动的观察者算出的信息年龄也可能相差任意倍。">Mission control is about to order a course correction. How old is the spacecraft’s latest position report? Subtract its timestamp from “now.” But which moment aboard the spacecraft is simultaneous with “now” on Earth? Even with perfect clocks, observers in relative motion can assign ages that differ by any factor.</p>
       <p><span data-zh="假如飞船测量位置时发出一道光。从这道光最早能到达地球的那一刻起，地面接收端的钟走了多久？这就是报告的">Suppose the spacecraft emitted a flash of light when it measured its position. The time on the receiver’s clock since that flash could first have arrived is the report’s </span><strong data-zh="因果年龄">causal age</strong><span data-zh="。所有观察者都认同这段时间。">. All observers agree on it.</span></p>
       <p data-zh="用因果年龄再看双生子佯谬。爱丽丝留在地球，鲍勃乘飞船长途往返，两人以相同功率互发消息。重逢时，鲍勃更年轻。旅途中，他收到的比特更多，消息也更“年轻”。">In the twin paradox, Bob returns from a long trip younger than Alice, who stayed on Earth. What about their messages? At equal transmit power, Bob receives more bits, and his updates from Alice are younger too.</p>
       <p><span data-zh="那么，想让消息尽可能新，鲍勃该选收到比特最多的航线吗？">So if Bob wants the freshest updates, should he pick the route that delivers the most bits? </span><strong data-zh="这条航线上的消息，平均而言恰恰最旧。">That very route gives him the oldest information on average.</strong><span data-zh="在航速和航程时长相同的条件下，直线往返能让鲍勃收到最多的比特。返程能补回去程少收的比特，却补不回等待新消息的时间。"> At a fixed speed and duration, that route is straight out and back. The return leg makes up for lost bits. It cannot make up for time spent waiting for news.</span></p>
-    </article>
-    <section id="video">
-      <div class="media-label">
-        <h2 class="eyebrow" data-zh="视频讲解">Video explainer</h2>
-        <span data-zh="英语 · 英文字幕">English · Captioned</span>
-      </div>
-      <div class="player">
-        <video controls playsinline preload="none" width="1280" height="720" poster="film.jpg" aria-label="Causal age video">
-          <source src="causal-age.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="play-film" aria-label="Play video"><svg class="icon"><use href="#play"/></svg><span>12:09</span></button>
-      </div>
-      <div class="media-links">
-        <button type="button" id="chapters-btn" aria-expanded="false" aria-controls="chapters"><span data-zh="7 个章节">7 chapters</span> <svg class="icon"><use href="#down"/></svg></button>
-        <a href="https://drive.google.com/file/d/1xms0yQd8sWsowMDK1qayC89fCAxkbUPL/view" target="_blank" rel="noopener">Google Drive <svg class="icon"><use href="#link"/></svg></a>
-      </div>
-      <p id="video-error" hidden data-zh="此浏览器无法播放该视频，请使用上方 Google Drive 链接观看。">This browser could not play the video. Open the Google Drive link above to watch it.</p>
-      <div id="chapters" hidden></div>
-      <p class="note" data-zh="视频还讨论了路径损耗和新鲜度视界。下方的数值对比采用论文中仅考虑多普勒效应的模型。">The film also explores path loss and the freshness horizon. The numerical comparison below uses the paper’s Doppler-only model.</p>
-    </section>
-  </div>
-
-  <section id="figures" class="experiment">
-    <div class="eyebrow" data-zh="交互图解 01　 /　公式 6">Interactive figure 01 &nbsp; / &nbsp; Eq. 6</div>
-    <h2 data-zh="收到下一条消息时，年龄会变成多少？">What changes when a message arrives?</h2>
-    <p class="brief" data-zh="拖动图中的圆点或滑动接收端时钟。每条更新都要用 2 秒才能解码。第 8 秒开始到达的消息，到第 10 秒才能使用，此时它已经有 2 秒的因果年龄。">Drag the dot or move the clock. Each update takes two seconds to decode. The update that starts arriving at 8 s becomes usable at 10 s. Its age at that instant is already two seconds.</p>
-    <div class="panel age-panel">
-      <div class="chart">
-        <div class="chart-title"><span data-zh="因果年龄（秒）">Causal age (s)</span><span class="legend" data-zh="解码完成">Decoded</span></div>
-        <svg id="trace" viewBox="0 0 560 220" role="img" aria-label="Age increases between decodings and drops at each decoding"></svg>
-        <div class="clock-label" data-zh="接收端时间（秒）">Receiver time (s)</div>
-      </div>
-      <div class="age-controls">
-        <div class="line"><label for="clock" data-zh="接收端时钟">Receiver’s clock</label><output for="clock" id="time"></output></div>
-        <input id="clock" type="range" min="2" max="14" value="9" step=".1">
-        <div class="line steps">
-          <button type="button" id="before" data-zh="解码完成前">Just before decoding</button>
-          <button type="button" id="after" data-zh="解码完成时">At decoding</button>
-        </div>
-        <div class="formula" aria-live="polite"><span data-zh="当前因果年龄">Current causal age</span><div id="age"></div></div>
-        <p id="explain"></p>
-      </div>
     </div>
-    <details>
-      <summary data-zh="如果知道信道何时会变快，值得等一等吗？">If you knew when the link would speed up, would you wait?</summary>
-      <p data-zh="图中，发送端发完一条消息就立即生成并发送下一条。这是零等待策略。即使信道速率随航程缓慢变化，只要它始终高于某个固定的正值，提前知道未来全部速率能带来的优势也会随航程变长而消失。无论看平均因果年龄，还是看年龄超过任意给定阈值的时间占比，零等待都能渐近地达到最优。">In the figure, the sender generates and sends each update as soon as it finishes sending the last one. This is the zero-wait policy. When the rate varies slowly and stays bounded away from zero, even perfect knowledge of future rates offers a vanishing advantage as the journey grows longer. Zero-wait asymptotically minimizes both mean causal age and the fraction of time above any age threshold.</p>
-    </details>
-  </section>
-
-  <section id="routes" class="experiment">
-    <div class="eyebrow" data-zh="交互图解 02　 /　论文图 2(d)">Interactive figure 02 &nbsp; / &nbsp; Fig. 2(d)</div>
-    <h2 data-zh="比特更多，消息却更旧">More bits, older news</h2>
-    <p class="brief" data-zh="让鲍勃以相同的速度飞行同样长的时间。直线往返时，去程收到的更新稀疏，返程却很密集。绕爱丽丝飞行许多圈时，更新到达得更均匀。试着调高航速，看看两条航线的平均速率和平均因果年龄分别相差多少。">Give Bob the same speed and travel time on two routes. Flying straight out and back, he gets updates slowly on the way out and in a rush on the way home. Circling Alice for many laps, he gets them steadily. Increase his speed and compare the gaps in rate and age.</p>
-    <div class="panel compare">
-      <div class="inputs">
-        <div class="line"><label for="speed" data-zh="鲍勃的速度">Bob’s speed</label><output for="speed" id="beta"></output></div>
-        <input type="range" id="speed" min="0" max="99" step="1" value="80">
-        <div class="line"><label for="snr" data-zh="静止时的信噪比">SNR at rest</label><output for="snr" id="db"></output></div>
-        <input type="range" id="snr" min="-30" max="30" step="1" value="-20">
-        <div class="line steps">
-          <button id="reset-routes" type="button"><svg class="icon"><use href="#reset"/></svg><span data-zh="恢复图 2(d)">Fig. 2(d)</span></button>
-          <button id="high" type="button" data-zh="高信噪比 +20 dB">High SNR +20 dB</button>
-        </div>
-      </div>
-      <div class="comparisons">
-        <div class="ratio-label" data-zh="径向往返与多圈绕行之比">Radial trip compared with a long orbit</div>
-        <div class="metrics" aria-live="polite">
-          <div><b id="rate"></b><span data-zh="平均速率">Average rate</span></div>
-          <div><b id="stale"></b><span data-zh="最优平均因果年龄">Optimal mean age</span></div>
-        </div>
-        <p class="caption" data-zh="年龄越大，消息越旧。">A higher age means older information.</p>
-        <div class="bars">
-          <div class="line"><span data-zh="各航段接收速率">Received rate by leg</span><small data-zh="相对静止时">Relative to rest</small></div>
-          <div class="bar"><span data-zh="去程">Outbound</span><div><i></i></div><b></b></div>
-          <div class="bar"><span data-zh="返程">Inbound</span><div><i></i></div><b></b></div>
-          <div class="bar"><span data-zh="绕行">Orbit</span><div><i></i></div><b></b></div>
-        </div>
-      </div>
-    </div>
-    <details>
-      <summary data-zh="数值是怎样算出来的？">How are the numbers calculated?</summary>
-      <p data-zh="采用无路径损耗的高斯信道，保持带宽、功率和每条消息的大小不变。令 β = v/c，γ = 1/√(1 − β²)，s 为静止时的线性信噪比。鲍勃离开、返回和绕行时的多普勒因子 g 分别为 γ(1 − β)、γ(1 + β) 和 γ。绕行取圈数趋于无穷的极限。">The model uses a Gaussian channel without path loss, with fixed bandwidth, power and update size. Write β = v/c, γ = 1/√(1 − β²) and s for the linear SNR at rest. Bob’s Doppler factors g are γ(1 − β) outbound, γ(1 + β) inbound and γ in the many-lap limit.</p>
-      <p data-zh="接收速率为 C(g) = gB log₂(1 + gs)。每条更新含 b 比特时，随着航程变长，最优平均因果年龄趋近于 (3b/2) × E[1/C(g)]。鲍勃自己的钟记录到的去程和返程时长相等。先平均速率得到吞吐量，先取倒数再平均才能计算年龄。">The received rate is C(g) = gB log₂(1 + gs). For b bits per update, the optimal mean age on long trips approaches (3b/2) × E[1/C(g)]. The two radial legs take equal time on Bob’s clock. Average their rates for throughput and their reciprocal rates for age.</p>
-    </details>
-  </section>
+  </article>
 </main>
 <footer class="wrap">
   <a href="/#pub-light-cone"><svg class="icon"><use href="#back"/></svg><span data-zh="黎爱民的论文列表">Aimin Li · Publications</span></a>
