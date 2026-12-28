@@ -1,6 +1,10 @@
 // Formal publication metadata used only for citations. Display years may retain
 // an acceptance/online-first year while IEEE references use the final issue year.
 export const CITATION_METADATA = {
+  'light-cone': {
+    status: 'preprint',
+    url: 'https://aiminli-hi.github.io/light-cone/',
+  },
   j20: {
     containerTitle: 'IEEE Transactions on Wireless Communications',
     abbreviation: 'IEEE Trans. Wireless Commun.',

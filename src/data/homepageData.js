@@ -6,6 +6,18 @@
 const getIEEEUrl = (title) => `https://ieeexplore.ieee.org/search/searchresult.jsp?newsearch=true&queryText=${encodeURIComponent(title)}`;
 
 export const BASE_PUBLICATIONS = [
+  {
+    id: "light-cone",
+    year: 2026,
+    title: "Information Freshness on the Light Cone",
+    authors: "Aimin Li, Yuang Chen, Elif Uysal, Mikael Skoglund",
+    venue: "Preprint",
+    venue_short: "Preprint",
+    type: "Preprint",
+    keywords: ["Age of Information", "Relativity", "Doppler Shift"],
+    summary: "Causal age measures how far a receiver falls behind the light from its freshest decoded update.",
+    links: { project: "/light-cone/", pdf: "/light-cone/information-freshness-on-the-light-cone.pdf" },
+  },
   // --- Journal Articles ---
   {
     id: "j20",
@@ -746,6 +758,7 @@ export const PROFILE_DATA = {
     ],
     selectedPublications: ["j16", "c14", "c1", "j6", "j1"],
     news: [
+      { date: "2026-12", label: "Preprint", content: "Explore our preprint <strong>Information Freshness on the Light Cone</strong> with a video and two interactive figures.", link: "/light-cone/" },
       { date: "2026-11", label: "Editorial", content: "📣 We are organizing the <strong>Electronics</strong> Special Issue <strong>From Bits to Decisions</strong> as <strong>Leading Guest Editor</strong>. Submissions and inquiries are warmly welcome!", link: "https://www.mdpi.com/journal/electronics/special_issues/US42V06GII" },
       { date: "2026-10", label: "New Start", content: "I joined <strong>KTH Royal Institute of Technology</strong> in Stockholm, Sweden, as a <strong>Postdoctoral Researcher</strong>, working with IEEE Fellow <strong>Prof. Mikael Skoglund</strong>.", link: "#timeline" },
       { date: "2026-09", label: "MobiHoc", content: "🎉 Our paper <strong>Worse Routes, Fresher Information: Preemption Redefines Which Route is Best</strong> was accepted by an <strong>ACM MobiHoc 2026 Workshop</strong>. Congratulations to our student, <strong>Adem Utku Atasayar</strong>!", link: "#pub-c22" },

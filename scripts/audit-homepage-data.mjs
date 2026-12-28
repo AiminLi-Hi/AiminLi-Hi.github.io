@@ -50,9 +50,10 @@ for (const publication of BASE_PUBLICATIONS) {
   const ieee = generateIeeeCitation(publication);
   const bibtex = generateBibtex(publication);
   if (!ieee || /undefined|null/.test(ieee)) fail(`${publication.id} generated an invalid IEEE reference.`);
-  if (!/^@(article|inproceedings|phdthesis|mastersthesis)\{/.test(bibtex) || /undefined|null/.test(bibtex)) {
+  if (!/^@(article|inproceedings|phdthesis|mastersthesis|misc)\{/.test(bibtex) || /undefined|null/.test(bibtex)) {
     fail(`${publication.id} generated invalid BibTeX.`);
   }
+  if (publication.type === 'Preprint' && !bibtex.startsWith('@misc{')) fail(`${publication.id} must be cited as a preprint.`);
   if (publication.type === 'Journal' && !/journal = \{/.test(bibtex)) fail(`${publication.id} BibTeX is missing journal metadata.`);
   if (publication.type === 'Conference' && !/booktitle = \{/.test(bibtex)) fail(`${publication.id} BibTeX is missing proceedings metadata.`);
   if (publication.type === 'Thesis' && !/school = \{/.test(bibtex)) fail(`${publication.id} BibTeX is missing school metadata.`);

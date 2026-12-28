@@ -2301,9 +2301,10 @@ export default function AcademicProfile() {
     return filtered;
   }, [sortedPublications, searchQuery, selectedVenue]);
 
-  // Journals, conferences, and the thesis are numbered J#/C#/T#, highest on top.
+  // Each publication type has its own numbering, highest on top.
   // Numbers come from the full sorted list so they stay fixed while filtering.
   const PUBLICATION_TYPE_GROUPS = [
+    { type: 'Preprint', prefix: 'P', label: 'Preprints' },
     { type: 'Journal', prefix: 'J', label: 'Journal Papers' },
     { type: 'Conference', prefix: 'C', label: 'Conference Papers' },
     { type: 'Thesis', prefix: 'T', label: 'Thesis' },
@@ -2616,7 +2617,7 @@ export default function AcademicProfile() {
   );
 
   const PublicationRow = ({ pub }) => {
-    const primaryHref = pub.url || pub.links?.pdf || pub.links?.arxiv || null;
+    const primaryHref = pub.url || (pub.type === 'Preprint' && pub.links?.project) || pub.links?.pdf || pub.links?.arxiv || null;
     const displayTitle = getPublicationTitle(pub, lang);
     const isSoleAuthor = isSoleAuthorPublication(pub);
     const showSoleAuthorBadge = isSoleAuthor && pub.showSoleAuthorBadge !== false;

@@ -32,7 +32,11 @@ const bibtexField = (name, value) => value ? `  ${name} = {${escapeBibtex(value)
 
 export const generateBibtex = (publication = {}) => {
   const data = getCitationData(publication);
-  const entryType = data.type === 'Journal' ? 'article' : data.type === 'Thesis' ? (data.thesisType ? 'mastersthesis' : 'phdthesis') : 'inproceedings';
+  const entryType = {
+    Journal: 'article',
+    Thesis: data.thesisType ? 'mastersthesis' : 'phdthesis',
+    Preprint: 'misc',
+  }[data.type] || 'inproceedings';
   const fields = [
     `  title = {${protectBibtexTitle(data.title)}}`,
     bibtexField('author', getAuthorList(data.authors).join(' and ')),
@@ -58,7 +62,8 @@ export const generateBibtex = (publication = {}) => {
     fields.push(bibtexField('note', data.type === 'Journal' ? 'Accepted for publication' : 'Accepted for presentation'));
   }
   if (data.status === 'early-access') fields.push(bibtexField('note', 'Early Access'));
-  if (!data.doi && publication.url) fields.push(bibtexField('url', publication.url));
+  if (data.type === 'Preprint') fields.push(bibtexField('note', data.venue));
+  if (!data.doi && data.url) fields.push(bibtexField('url', data.url));
 
   return `@${entryType}{${makeCitationKey(publication)},\n${fields.filter(Boolean).join(',\n')}\n}`;
 };
