@@ -76,10 +76,11 @@
   <div class="lead">
     <article id="overview">
       <div class="eyebrow" data-zh="论文概要">Overview</div>
-      <h2 data-zh="一只钟就够了">One clock is enough</h2>
-      <p data-zh="想象飞船解码完成时了一张来自地球的照片。如果拍照时有一道光同时出发，它最早何时能到达飞船？从那一刻到现在，飞船上的钟走过的时间，就是这张照片的“因果年龄”。">A spacecraft has just decoded its latest photograph from Earth. When could a flash of light from the shutter have reached the spacecraft? The time since that instant, measured on the spacecraft’s own clock, is the photograph’s <strong>causal age</strong>.</p>
-      <p data-zh="所有观察者都认同这段时间，地球和飞船也无须对表。如果信道速率缓慢变化且始终高于某个正值，发送端可以采用零等待策略，发完一条就立即生成并发送下一条。随着航程变长，平均因果年龄和超过任意年龄阈值的时间占比都会趋近各自的最小值。">All observers agree on this interval. Earth and the spacecraft never need to synchronize clocks. When the data rate varies slowly and stays bounded away from zero, the sender can start each update as soon as it finishes sending the last one. On long journeys, this zero-wait policy minimizes both mean age and the fraction of time above any age threshold in the limit.</p>
-      <p data-zh="在足够长的往返航程中，如果双方发射功率相同，旅行的鲍勃收到的消息比留在地球的爱丽丝更新鲜。但在鲍勃所有等速、等时的往返航线中，能让他收到最多比特的那条航线，恰好也让他的平均因果年龄最大。">On long round trips at equal power, the traveling twin, Bob, gets fresher updates than Alice at home. Yet among Bob’s routes at the same constant speed and duration, the one that delivers the most bits also gives him the <strong>oldest information on average</strong>.</p>
+      <h2 data-zh="同一条消息，两个年龄？">One message, two ages?</h2>
+      <p data-zh="地面控制中心正要下达变轨指令。刚收到的飞船位置报告究竟有多旧？按惯例，用“现在”减去时间戳。可地球上的此刻，对应飞船上的哪一刻？即使每只钟都分毫不差，相对运动的观察者算出的信息年龄也可能相差任意倍。">Mission control is about to order a course correction. How old is the spacecraft’s latest position report? Subtract its timestamp from “now.” But which moment aboard the spacecraft is simultaneous with “now” on Earth? Even with perfect clocks, observers in relative motion can assign ages that differ by any factor.</p>
+      <p><span data-zh="假如飞船测量位置时发出一道光。从这道光最早能到达地球的那一刻起，地面接收端的钟走了多久？这就是报告的">Suppose the spacecraft emitted a flash of light when it measured its position. The time on the receiver’s clock since that flash could first have arrived is the report’s </span><strong data-zh="因果年龄">causal age</strong><span data-zh="。所有观察者都认同这段时间。">. All observers agree on it.</span></p>
+      <p data-zh="用因果年龄再看双生子佯谬。爱丽丝留在地球，鲍勃乘飞船长途往返，两人以相同功率互发消息。重逢时，鲍勃更年轻。旅途中，他收到的比特更多，消息也更“年轻”。">In the twin paradox, Bob returns from a long trip younger than Alice, who stayed on Earth. What about their messages? At equal transmit power, Bob receives more bits, and his updates from Alice are younger too.</p>
+      <p><span data-zh="那么，想让消息尽可能新，鲍勃该选收到比特最多的航线吗？">So if Bob wants the freshest updates, should he pick the route that delivers the most bits? </span><strong data-zh="这条航线上的消息，平均而言恰恰最旧。">That very route gives him the oldest information on average.</strong><span data-zh="在航速和航程时长相同的条件下，直线往返能让鲍勃收到最多的比特。返程能补回去程少收的比特，却补不回等待新消息的时间。"> At a fixed speed and duration, that route is straight out and back. The return leg makes up for lost bits. It cannot make up for time spent waiting for news.</span></p>
     </article>
     <section id="video">
       <div class="media-label">
@@ -123,12 +124,16 @@
         <p id="explain"></p>
       </div>
     </div>
+    <details>
+      <summary data-zh="如果知道信道何时会变快，值得等一等吗？">If you knew when the link would speed up, would you wait?</summary>
+      <p data-zh="图中，发送端发完一条消息就立即生成并发送下一条。这是零等待策略。即使信道速率随航程缓慢变化，只要它始终高于某个固定的正值，提前知道未来全部速率能带来的优势也会随航程变长而消失。无论看平均因果年龄，还是看年龄超过任意给定阈值的时间占比，零等待都能渐近地达到最优。">In the figure, the sender generates and sends each update as soon as it finishes sending the last one. This is the zero-wait policy. When the rate varies slowly and stays bounded away from zero, even perfect knowledge of future rates offers a vanishing advantage as the journey grows longer. Zero-wait asymptotically minimizes both mean causal age and the fraction of time above any age threshold.</p>
+    </details>
   </section>
 
   <section id="routes" class="experiment">
     <div class="eyebrow" data-zh="交互图解 02　 /　论文图 2(d)">Interactive figure 02 &nbsp; / &nbsp; Fig. 2(d)</div>
     <h2 data-zh="比特更多，消息却更旧">More bits, older news</h2>
-    <p class="brief" data-zh="让鲍勃以同样的速度飞行同样长的时间。比较沿直线离开再折返，和绕爱丽丝飞行很多圈这两条路线。返程可以补回去程少收到的比特，却无法追回等待新消息的时间。">Give Bob the same speed and travel time on two routes. He can fly straight out and back, or circle Alice for many laps. The fast return can make up for missing bits on the way out. It cannot undo the time he spent waiting for fresh updates.</p>
+    <p class="brief" data-zh="让鲍勃以相同的速度飞行同样长的时间。直线往返时，去程收到的更新稀疏，返程却很密集。绕爱丽丝飞行许多圈时，更新到达得更均匀。试着调高航速，看看两条航线的平均速率和平均因果年龄分别相差多少。">Give Bob the same speed and travel time on two routes. Flying straight out and back, he gets updates slowly on the way out and in a rush on the way home. Circling Alice for many laps, he gets them steadily. Increase his speed and compare the gaps in rate and age.</p>
     <div class="panel compare">
       <div class="inputs">
         <div class="line"><label for="speed" data-zh="鲍勃的速度">Bob’s speed</label><output for="speed" id="beta"></output></div>
