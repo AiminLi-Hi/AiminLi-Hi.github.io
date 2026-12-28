@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Information Freshness on the Light Cone | Aimin Li</title>
+  <meta name="description" content="How old is an update when observers disagree about now? Explore causal age and the twin paradox with a short paper, a video and two interactive figures.">
+  <meta name="theme-color" content="#081727">
+  <meta name="author" content="Aimin Li, Yuang Chen, Elif Uysal, Mikael Skoglund">
+  <link rel="canonical" href="https://aiminli-hi.github.io/light-cone/">
+  <link rel="icon" href="/favicon.svg">
+  <meta property="og:title" content="Information Freshness on the Light Cone">
+  <meta property="og:description" content="A receiver’s clock, two traveling twins, and a route that delivers more bits but older information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aiminli-hi.github.io/light-cone/">
+  <meta property="og:image" content="https://aiminli-hi.github.io/light-cone/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      const mode = localStorage.getItem('aimin-homepage-theme')
+      document.documentElement.dataset.theme = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    } catch { /* Private browsing can disable storage. */ }
+    if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN'
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="figures.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7Zm0 0v6h5M8.5 12h7m-7 4h5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 13 8-13 8Z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.3A9.1 9.1 0 0 1 10.7 3.1a9.1 9.1 0 1 0 10.2 10.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </defs>
+</svg>
+<header id="top">
+  <nav class="wrap">
+    <a class="home" href="/"><svg class="icon"><use href="#back"/></svg>Aimin Li</a>
+    <div class="nav-menu">
+      <a href="#overview" data-zh="概要">Overview</a>
+      <a href="#video" data-zh="视频">Video</a>
+      <a href="#figures" data-zh="交互图解">Interactive figures</a>
+    </div>
+    <div class="settings">
+      <button id="lang" type="button" lang="zh-CN">中文</button>
+      <button id="theme" type="button" aria-label="Toggle theme"><svg class="icon"><use href="#moon"/></svg><svg class="icon"><use href="#sun"/></svg></button>
+    </div>
+  </nav>
+  <div class="wrap hero">
+    <div class="opening">
+      <div class="eyebrow" data-zh="信息论　 /　预印本">Information theory &nbsp; / &nbsp; Preprint</div>
+      <h1>Information Freshness<br>on the <em>Light Cone</em></h1>
+      <p class="subtitle" lang="zh-CN">光锥上的信息新鲜度</p>
+      <p class="authors"><span>Aimin Li<sup>1</sup></span><span>Yuang Chen<sup>1</sup></span><span>Elif Uysal<sup>2</sup></span><span>Mikael Skoglund<sup>1</sup></span></p>
+      <p class="institutes"><span><sup>1</sup> KTH Royal Institute of Technology</span><span><sup>2</sup> Middle East Technical University</span></p>
+      <p class="intro" data-zh="两位观察者对远方的“现在”可能各有答案。他们能否就同一条消息有多旧达成一致？">Two observers can disagree about what is happening “now” at a distant source. Can they agree on the age of a message?</p>
+      <div class="actions">
+        <a class="primary" href="information-freshness-on-the-light-cone.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg><span data-zh="阅读论文">Read paper</span><small>PDF</small></a>
+        <a class="secondary" href="#video" id="watch"><svg class="icon"><use href="#play"/></svg><span data-zh="观看视频">Watch video</span><small>12:09</small></a>
+      </div>
+    </div>
+    <div class="illustration">
+      <canvas id="cone" width="1320" height="1200" role="img" aria-label="The past and future light cones meeting at a reception event"></canvas>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="lead">
+    <article id="overview">
+      <div class="eyebrow" data-zh="论文概要">Overview</div>
+      <h2 data-zh="一只钟就够了">One clock is enough</h2>
+      <p data-zh="想象飞船解码完成时了一张来自地球的照片。如果拍照时有一道光同时出发，它最早何时能到达飞船？从那一刻到现在，飞船上的钟走过的时间，就是这张照片的“因果年龄”。">A spacecraft has just decoded its latest photograph from Earth. When could a flash of light from the shutter have reached the spacecraft? The time since that instant, measured on the spacecraft’s own clock, is the photograph’s <strong>causal age</strong>.</p>
+      <p data-zh="所有观察者都认同这段时间，地球和飞船也无须对表。如果信道速率缓慢变化且始终高于某个正值，发送端可以采用零等待策略，发完一条就立即生成并发送下一条。随着航程变长，平均因果年龄和超过任意年龄阈值的时间占比都会趋近各自的最小值。">All observers agree on this interval. Earth and the spacecraft never need to synchronize clocks. When the data rate varies slowly and stays bounded away from zero, the sender can start each update as soon as it finishes sending the last one. On long journeys, this zero-wait policy minimizes both mean age and the fraction of time above any age threshold in the limit.</p>
+      <p data-zh="在足够长的往返航程中，如果双方发射功率相同，旅行的鲍勃收到的消息比留在地球的爱丽丝更新鲜。但在鲍勃所有等速、等时的往返航线中，能让他收到最多比特的那条航线，恰好也让他的平均因果年龄最大。">On long round trips at equal power, the traveling twin, Bob, gets fresher updates than Alice at home. Yet among Bob’s routes at the same constant speed and duration, the one that delivers the most bits also gives him the <strong>oldest information on average</strong>.</p>
+    </article>
+    <section id="video">
+      <div class="media-label">
+        <h2 class="eyebrow" data-zh="视频讲解">Video explainer</h2>
+        <span data-zh="英语 · 英文字幕">English · Captioned</span>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="none" width="1280" height="720" poster="film.jpg" aria-label="Causal age video">
+          <source src="causal-age.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="play-film" aria-label="Play video"><svg class="icon"><use href="#play"/></svg><span>12:09</span></button>
+      </div>
+      <div class="media-links">
+        <button type="button" id="chapters-btn" aria-expanded="false" aria-controls="chapters"><span data-zh="7 个章节">7 chapters</span> <svg class="icon"><use href="#down"/></svg></button>
+        <a href="https://drive.google.com/file/d/1xms0yQd8sWsowMDK1qayC89fCAxkbUPL/view" target="_blank" rel="noopener">Google Drive <svg class="icon"><use href="#link"/></svg></a>
+      </div>
+      <p id="video-error" hidden data-zh="此浏览器无法播放该视频，请使用上方 Google Drive 链接观看。">This browser could not play the video. Open the Google Drive link above to watch it.</p>
+      <div id="chapters" hidden></div>
+      <p class="note" data-zh="视频还讨论了路径损耗和新鲜度视界。下方的数值对比采用论文中仅考虑多普勒效应的模型。">The film also explores path loss and the freshness horizon. The numerical comparison below uses the paper’s Doppler-only model.</p>
+    </section>
+  </div>
+
+  <section id="figures" class="experiment">
+    <div class="eyebrow" data-zh="交互图解 01　 /　公式 6">Interactive figure 01 &nbsp; / &nbsp; Eq. 6</div>
+    <h2 data-zh="收到下一条消息时，年龄会变成多少？">What changes when a message arrives?</h2>
+    <p class="brief" data-zh="拖动图中的圆点或滑动接收端时钟。每条更新都要用 2 秒才能解码。第 8 秒开始到达的消息，到第 10 秒才能使用，此时它已经有 2 秒的因果年龄。">Drag the dot or move the clock. Each update takes two seconds to decode. The update that starts arriving at 8 s becomes usable at 10 s. Its age at that instant is already two seconds.</p>
+    <div class="panel age-panel">
+      <div class="chart">
+        <div class="chart-title"><span data-zh="因果年龄（秒）">Causal age (s)</span><span class="legend" data-zh="解码完成">Decoded</span></div>
+        <svg id="trace" viewBox="0 0 560 220" role="img" aria-label="Age increases between decodings and drops at each decoding"></svg>
+        <div class="clock-label" data-zh="接收端时间（秒）">Receiver time (s)</div>
+      </div>
+      <div class="age-controls">
+        <div class="line"><label for="clock" data-zh="接收端时钟">Receiver’s clock</label><output for="clock" id="time"></output></div>
+        <input id="clock" type="range" min="2" max="14" value="9" step=".1">
+        <div class="line steps">
+          <button type="button" id="before" data-zh="解码完成前">Just before decoding</button>
+          <button type="button" id="after" data-zh="解码完成时">At decoding</button>
+        </div>
+        <div class="formula" aria-live="polite"><span data-zh="当前因果年龄">Current causal age</span><div id="age"></div></div>
+        <p id="explain"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="routes" class="experiment">
+    <div class="eyebrow" data-zh="交互图解 02　 /　论文图 2(d)">Interactive figure 02 &nbsp; / &nbsp; Fig. 2(d)</div>
+    <h2 data-zh="比特更多，消息却更旧">More bits, older news</h2>
+    <p class="brief" data-zh="让鲍勃以同样的速度飞行同样长的时间。比较沿直线离开再折返，和绕爱丽丝飞行很多圈这两条路线。返程可以补回去程少收到的比特，却无法追回等待新消息的时间。">Give Bob the same speed and travel time on two routes. He can fly straight out and back, or circle Alice for many laps. The fast return can make up for missing bits on the way out. It cannot undo the time he spent waiting for fresh updates.</p>
+    <div class="panel compare">
+      <div class="inputs">
+        <div class="line"><label for="speed" data-zh="鲍勃的速度">Bob’s speed</label><output for="speed" id="beta"></output></div>
+        <input type="range" id="speed" min="0" max="99" step="1" value="80">
+        <div class="line"><label for="snr" data-zh="静止时的信噪比">SNR at rest</label><output for="snr" id="db"></output></div>
+        <input type="range" id="snr" min="-30" max="30" step="1" value="-20">
+        <div class="line steps">
+          <button id="reset-routes" type="button"><svg class="icon"><use href="#reset"/></svg><span data-zh="恢复图 2(d)">Fig. 2(d)</span></button>
+          <button id="high" type="button" data-zh="高信噪比 +20 dB">High SNR +20 dB</button>
+        </div>
+      </div>
+      <div class="comparisons">
+        <div class="ratio-label" data-zh="径向往返与多圈绕行之比">Radial trip compared with a long orbit</div>
+        <div class="metrics" aria-live="polite">
+          <div><b id="rate"></b><span data-zh="平均速率">Average rate</span></div>
+          <div><b id="stale"></b><span data-zh="最优平均因果年龄">Optimal mean age</span></div>
+        </div>
+        <p class="caption" data-zh="年龄越大，消息越旧。">A higher age means older information.</p>
+        <div class="bars">
+          <div class="line"><span data-zh="各航段接收速率">Received rate by leg</span><small data-zh="相对静止时">Relative to rest</small></div>
+          <div class="bar"><span data-zh="去程">Outbound</span><div><i></i></div><b></b></div>
+          <div class="bar"><span data-zh="返程">Inbound</span><div><i></i></div><b></b></div>
+          <div class="bar"><span data-zh="绕行">Orbit</span><div><i></i></div><b></b></div>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary data-zh="数值是怎样算出来的？">How are the numbers calculated?</summary>
+      <p data-zh="采用无路径损耗的高斯信道，保持带宽、功率和每条消息的大小不变。令 β = v/c，γ = 1/√(1 − β²)，s 为静止时的线性信噪比。鲍勃离开、返回和绕行时的多普勒因子 g 分别为 γ(1 − β)、γ(1 + β) 和 γ。绕行取圈数趋于无穷的极限。">The model uses a Gaussian channel without path loss, with fixed bandwidth, power and update size. Write β = v/c, γ = 1/√(1 − β²) and s for the linear SNR at rest. Bob’s Doppler factors g are γ(1 − β) outbound, γ(1 + β) inbound and γ in the many-lap limit.</p>
+      <p data-zh="接收速率为 C(g) = gB log₂(1 + gs)。每条更新含 b 比特时，随着航程变长，最优平均因果年龄趋近于 (3b/2) × E[1/C(g)]。鲍勃自己的钟记录到的去程和返程时长相等。先平均速率得到吞吐量，先取倒数再平均才能计算年龄。">The received rate is C(g) = gB log₂(1 + gs). For b bits per update, the optimal mean age on long trips approaches (3b/2) × E[1/C(g)]. The two radial legs take equal time on Bob’s clock. Average their rates for throughput and their reciprocal rates for age.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="/#pub-light-cone"><svg class="icon"><use href="#back"/></svg><span data-zh="黎爱民的论文列表">Aimin Li · Publications</span></a>
+  <a href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon"><use href="#up"/></svg></a>
+</footer>
+</body>
+</html>
