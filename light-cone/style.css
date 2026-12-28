@@ -23,7 +23,7 @@ h1,h2,h3,p {margin:0}
 .wrap {width:min(86%,1160px); margin:auto}
 header {position:relative; isolation:isolate; overflow:hidden; color:#fff; background:radial-gradient(ellipse 45% 90% at 74% 52%,#0a2941,transparent),linear-gradient(112deg,#091726,#081a2d 66%,#061523)}
 header:after {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#08172744,transparent 64%); pointer-events:none}
-nav, .home, .settings, .nav-menu, footer a, .media-links a, .read-paper, .actions a {display:flex; align-items:center}
+nav, .home, .settings, .nav-menu, footer a, .media-links a, .actions a {display:flex; align-items:center}
 nav {height:70px; border-bottom:1px solid #c3eaff24; position:relative; z-index:2; font-size:14px; font-weight:500; color:#c8d8e6}
 .home {color:white; gap:10px; font:normal 21px var(--title); letter-spacing:-.03em; padding:10px 0; margin-right:auto}
 .home .icon {color:var(--ice); width:20px; height:20px}
@@ -84,9 +84,9 @@ video {display:block; width:100%; height:100%; object-fit:contain}
 .play-film:hover .icon {background:#b4fff3; transform:scale(1.07)}
 .play-film:focus-visible {outline-offset:-4px}
 .media-links {font-size:13px; color:var(--muted); margin-top:6px}
-.media-links a,.read-paper,footer a {gap:7px; min-height:44px}
-.media-links a,.read-paper {font-weight:600; color:var(--accent); flex:none}
-.media-links a:hover,.read-paper:hover,footer a:hover {color:var(--ink)}
+.media-links a,.watch-twins,footer a {gap:7px; min-height:44px}
+.media-links a,#overview a {font-weight:600; color:var(--accent); flex:none}
+.media-links a:hover,#overview a:hover,footer a:hover {color:var(--ink)}
 .media-links .icon,footer .icon {width:16px; height:16px}
 .screening aside {display:flex; flex-direction:column; padding-bottom:50px}
 #chapters {display:grid; grid-template-rows:repeat(7,1fr); flex:1; border-top:1px solid var(--line)}
@@ -94,12 +94,17 @@ video {display:block; width:100%; height:100%; object-fit:contain}
 #chapters time {font:13px var(--mono); color:var(--accent)}
 #chapters button:hover,#chapters [aria-current="true"] {color:var(--accent); background:var(--soft)}
 #chapters [aria-current="true"] {box-shadow:inset 3px 0 0 var(--accent); font-weight:600}
-#overview {display:grid; grid-template-columns:1fr 1.82fr; gap:6%; border-top:1px solid var(--line); padding:clamp(44px,5vw,72px) 0}
+#overview {display:grid; grid-template-columns:1fr 1.82fr; grid-template-rows:auto 1fr; column-gap:6%; border-top:1px solid var(--line); padding:clamp(44px,5vw,72px) 0}
 #overview h2 {margin:18px 0; line-height:1.18}
-.read-paper {display:inline-flex; font-size:14px}
-.read-paper small {font:12px var(--mono)}
-.read-paper .icon:last-child {width:14px; height:14px}
-.story {font-size:17px; line-height:1.75}
+.watch-twins {display:inline-flex; align-items:center; font-size:14px}
+.watch-twins time {font:12px var(--mono); margin-left:3px}
+.story {grid-area:1/2/3/3; font-size:17px; line-height:1.75}
+.story .ending {font:normal 1.2em/1.55 var(--title); margin:24px 0; color:var(--ink)}
+.story .source {border-top:1px solid var(--line); padding-top:16px; font-size:13px; line-height:1.6; color:var(--muted)}
+.source a,.findings a {display:inline-flex; align-items:center; margin-right:.5em; gap:3px}
+.source .icon,.findings .icon {width:13px; height:13px}
+.findings {max-width:20em; font-size:14px; margin-top:36px; border-top:1px solid var(--line); padding-top:20px}
+.findings p {margin-top:10px; color:var(--muted)}
 footer {border-top:1px solid var(--line); padding:20px 0; color:var(--accent); font-size:14px; font-weight:600}
 @media(max-width:1100px){
   .screening {grid-template-columns:minmax(0,1fr) 270px; gap:26px}
@@ -118,6 +123,7 @@ footer {border-top:1px solid var(--line); padding:20px 0; color:var(--accent); f
   #overview {display:block; max-width:720px; margin:auto}
   #overview h2 {margin:15px 0 4px}
   .article-title {margin-bottom:15px}
+  .findings {max-width:none; margin-top:22px}
 }
 @media(max-width:850px){
   .hero {grid-template-columns:60% 40%}

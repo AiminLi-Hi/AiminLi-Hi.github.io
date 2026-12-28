@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Information Freshness on the Light Cone | Aimin Li</title>
-  <meta name="description" content="Watch a 12-minute video about causal age, the twin paradox and why the route that delivers the most bits can leave a traveler with the oldest information.">
+  <meta name="description" content="At 80% of light speed, one flight plan gets you 63% more photos from home. Would you take it? Watch a 12-minute video on the twin paradox and causal age.">
   <meta name="theme-color" content="#081727">
   <meta name="author" content="Aimin Li, Yuang Chen, Elif Uysal, Mikael Skoglund">
   <link rel="canonical" href="https://aiminli-hi.github.io/light-cone/">
   <link rel="icon" href="/favicon.svg">
   <meta property="og:title" content="Information Freshness on the Light Cone">
-  <meta property="og:description" content="Follow a message from Mars to Earth, then discover why a traveler can receive more bits but older news in this 12-minute video.">
+  <meta property="og:description" content="In the twin paradox, the traveler comes home younger. Which twin gets fresher news along the way? Watch the 12-minute video.">
   <meta property="og:type" content="video.other">
   <meta property="og:url" content="https://aiminli-hi.github.io/light-cone/">
   <meta property="og:image" content="https://aiminli-hi.github.io/light-cone/cover.jpg">
@@ -28,8 +28,8 @@
     } catch { /* Private browsing can disable storage. */ }
     if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN'
   </script>
-  <link rel="stylesheet" href="style.css?v=film">
-  <script defer src="film.js"></script>
+  <link rel="stylesheet" href="style.css?v=story">
+  <script defer src="film.js?v=story"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -62,7 +62,7 @@
       <p class="subtitle" lang="zh-CN">光锥上的信息新鲜度</p>
       <p class="authors"><span>Aimin Li<sup>1</sup></span><span>Yuang Chen<sup>1</sup></span><span>Elif Uysal<sup>2</sup></span><span>Mikael Skoglund<sup>1</sup></span></p>
       <p class="institutes"><span><sup>1</sup> KTH Royal Institute of Technology</span><span><sup>2</sup> Middle East Technical University</span></p>
-      <p class="intro" data-zh="两位观察者对远方的“现在”可能各有答案。他们能否就同一条消息有多旧达成一致？">Two observers can disagree about what is happening “now” at a distant source. Can they agree on the age of a message?</p>
+      <p class="intro" data-zh="女儿刚学走路，你却要以光速的 80% 离开地球。两条航线，同一天回家，其中一条能多收到 63% 的照片。你会选它吗？">Your daughter is learning to walk. You’re leaving Earth at 80% of the speed of light. Two routes get you home on the same day. One gets you 63% more photos of her. Do you take it?</p>
       <div class="actions">
         <a class="primary" href="#video" id="watch"><svg class="icon"><use href="#play"/></svg><span data-zh="观看视频">Watch video</span><small>12:09</small></a>
         <a class="secondary" href="information-freshness-on-the-light-cone.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg><span data-zh="阅读论文">Read paper</span><small>PDF</small></a>
@@ -101,15 +101,23 @@
   <article id="overview">
     <div class="article-title">
       <div class="eyebrow" data-zh="论文概要">Overview</div>
-      <h2 data-zh="同一条消息，两个年龄？">One message, two ages?</h2>
-      <a class="read-paper" href="information-freshness-on-the-light-cone.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg><span data-zh="阅读论文">Read paper</span> <small>PDF</small><svg class="icon"><use href="#link"/></svg></a>
+      <h2 data-zh="下一张呢？">The next photo</h2>
+      <a class="watch-twins" href="#video"><svg class="icon"><use href="#play"/></svg><span data-zh="看双生子的旅程">Watch the twins’ journey</span> <time datetime="PT8M13S">08:13</time></a>
     </div>
     <div class="story">
-      <p data-zh="地面控制中心正要下达变轨指令。刚收到的飞船位置报告究竟有多旧？按惯例，用“现在”减去时间戳。可地球上的此刻，对应飞船上的哪一刻？即使每只钟都分毫不差，相对运动的观察者算出的信息年龄也可能相差任意倍。">Mission control is about to order a course correction. How old is the spacecraft’s latest position report? Subtract its timestamp from “now.” But which moment aboard the spacecraft is simultaneous with “now” on Earth? Even with perfect clocks, observers in relative motion can assign ages that differ by any factor.</p>
-      <p><span data-zh="假如飞船测量位置时发出一道光。从这道光最早能到达地球的那一刻起，地面接收端的钟走了多久？这就是报告的">Suppose the spacecraft emitted a flash of light when it measured its position. The time on the receiver’s clock since that flash could first have arrived is the report’s </span><strong data-zh="因果年龄">causal age</strong><span data-zh="。所有观察者都认同这段时间。">. All observers agree on it.</span></p>
-      <p data-zh="用因果年龄再看双生子佯谬。爱丽丝留在地球，鲍勃乘飞船长途往返，两人以相同功率互发消息。重逢时，鲍勃更年轻。旅途中，他收到的比特更多，消息也更“年轻”。">In the twin paradox, Bob returns from a long trip younger than Alice, who stayed on Earth. What about their messages? At equal transmit power, Bob receives more bits, and his updates from Alice are younger too.</p>
-      <p><span data-zh="那么，想让消息尽可能新，鲍勃该选收到比特最多的航线吗？">So if Bob wants the freshest updates, should he pick the route that delivers the most bits? </span><strong data-zh="这条航线上的消息，平均而言恰恰最旧。">That very route gives him the oldest information on average.</strong><span data-zh="在航速和航程时长相同的条件下，直线往返能让鲍勃收到最多的比特。返程能补回去程少收的比特，却补不回等待新消息的时间。"> At a fixed speed and duration, that route is straight out and back. The return leg makes up for lost bits. It cannot make up for time spent waiting for news.</span></p>
+      <p data-zh="鲍勃选了照片最多的那条航线。可眼下，他只想看下一张。">Bob picked the route with the most photos. Right now, he only wants one more.</p>
+      <p data-zh="他把照片放大。女儿的两只手都离开了沙发，一只光脚丫悬在半空。她迈出了第一步，还是一屁股坐在了地毯上？">He zooms in. His daughter has let go of the sofa. One bare foot hangs in the air. Did she take her first step or plop down on the rug?</p>
+      <p data-zh="照片是孪生姐姐爱丽丝从地球发来的，右下角印着拍摄时间。可那是多久以前的事了？鲍勃只差一个数就能算出来。此刻，地球上是几点？他问了两位恰好经过的飞行员，一位飞离地球，一位正在返航。即使两人的钟都分毫不差，答案也可能相差好几年。">His twin Alice sent the photo from Earth. The time she took it is right there in the corner. How long ago was that? Bob needs just one more number. What time is it on Earth right now? He asks two pilots passing him in opposite directions. Even with perfect clocks, their answers can differ by years.</p>
+      <p><span data-zh="想象爱丽丝每按一次快门，就有一道闪光飞向鲍勃。闪光一到，飞船就为这张照片启动一只秒表。等到最后一个比特传完，照片出现在屏幕上，秒表已经走了一阵。看一眼最新那张完整照片对应的秒表，读数就是它的">Imagine that each time Alice takes a photo, the camera sends a flash toward Bob. When the light reaches his ship, he starts a stopwatch for that photo. By the time the last bit arrives, the watch is already ticking. The reading for the latest complete photo on his screen is its </span><strong data-zh="因果年龄">causal age</strong><span data-zh="。这一次，两位飞行员的答案完全一致。">. Both pilots agree on that reading.</span></p>
+      <p><span data-zh="如果绕地球飞，鲍勃每隔同样长的时间就能收到一张照片。他选了直线往返。去程，等很久才来一张。等他掉头回家，照片才一张接一张地涌来。整趟旅程算下来，他确实">Had Bob circled Earth, the photos would have arrived at a steady pace. He flew straight out and back. On the way out, the photos trickled in. On the way home, they came in a rush. He did get </span><strong data-zh="多收了 63% 的照片">63% more photos</strong><span data-zh="，可屏幕上最新照片的平均因果年龄，竟是绕飞时的 ">. Yet the average causal age of the photo on his screen was </span><strong data-zh="12.57 倍">12.57 times as high</strong><span data-zh="。"> as it would have been in orbit.</span></p>
+      <p class="ending" data-zh="回到家，鲍勃和女儿坐在那张沙发上翻相册。又是那只悬在半空的小脚。这一次，他只等了她翻一页的工夫。">Back home, Bob and his daughter sit on that same sofa with the album. There’s the little foot, still in midair. This time, he only has to wait for her to turn the page.</p>
+      <p class="source"><a href="information-freshness-on-the-light-cone.pdf#page=4" target="_blank" rel="noopener"><span data-zh="论文图 2(d)">Figure 2(d)</span><svg class="icon"><use href="#link"/></svg></a><span data-zh="这个思想实验把每次更新比作一张大小相同的照片。两趟长途飞行时长相同，航速均为光速的 80%。模型仅考虑多普勒效应，静止时信噪比为 −20 dB。">In this thought experiment, each update is a photo of the same size. We compare long trips of equal duration at 80% of light speed, with only Doppler effects and a signal-to-noise ratio of −20 dB at rest.</span></p>
     </div>
+    <aside class="findings">
+      <a href="information-freshness-on-the-light-cone.pdf#page=5" target="_blank" rel="noopener"><span data-zh="论文定理 2 和 3">Theorems 2 and 3</span><svg class="icon"><use href="#link"/></svg></a>
+      <p data-zh="双生子用相同的功率互发消息。长途往返后，鲍勃比留在地球的爱丽丝更年轻。一路上，他收到的比特更多，消息也更新鲜。">Let the twins send each other updates at equal power. On a long trip, the twin who ages less also receives more bits and fresher news.</p>
+      <p data-zh="再让鲍勃自己选航线。航速和时长相同，收到比特最多的航线，恰恰让他手里的消息平均最旧。">Now compare Bob’s routes. At the same speed and duration, the one that delivers the most bits leaves him with the oldest news on average.</p>
+    </aside>
   </article>
 </main>
 <footer class="wrap">
